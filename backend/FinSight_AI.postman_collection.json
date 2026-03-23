@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "FinSight AI API",
+    "description": "AI-powered personal finance backend — expense tracking, RAG querying, savings predictions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080/api/v1" },
+    { "key": "user_id",  "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "Create Expense (AI auto-categorize)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users/{{user_id}}/expenses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 450.00,\n  \"description\": \"Swiggy dinner order\",\n  \"merchant\": \"Swiggy\",\n  \"transactionDate\": \"2025-03-15\",\n  \"currency\": \"INR\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Expense (manual category)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users/{{user_id}}/expenses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1200.00,\n  \"description\": \"Monthly Netflix subscription\",\n  \"merchant\": \"Netflix\",\n  \"transactionDate\": \"2025-03-01\",\n  \"categoryId\": 10,\n  \"tags\": [\"subscription\", \"entertainment\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Expenses",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}/expenses"
+          }
+        },
+        {
+          "name": "Get Expense by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}/expenses/1"
+          }
+        },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users/{{user_id}}/expenses/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500.00,\n  \"notes\": \"Updated amount after refund\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Expense",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/users/{{user_id}}/expenses/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        {
+          "name": "Natural Language Query (RAG)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users/{{user_id}}/ai/query",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"How much did I spend on food last month?\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Query - Compare months",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users/{{user_id}}/ai/query",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Compare my spending in January vs February\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Monthly Report with AI Insight",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/ai/report?year=2025&month=3",
+              "query": [
+                { "key": "year",  "value": "2025" },
+                { "key": "month", "value": "3" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Savings Prediction",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}/ai/predict"
+          }
+        }
+      ]
+    }
+  ]
+}

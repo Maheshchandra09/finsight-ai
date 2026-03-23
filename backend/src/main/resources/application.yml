@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: finsight-ai
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/finsight}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASS:}
+      timeout: 2000ms
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000  # 1 hour
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# AI Configuration
+ai:
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    model: gpt-4o-mini          # cost-effective; swap to gpt-4o for prod
+    embedding-model: text-embedding-3-small
+    max-tokens: 1024
+    temperature: 0.3            # low temp = precise finance answers
+  rag:
+    chunk-size: 500
+    chunk-overlap: 50
+    max-results: 10             # top-k for RAG retrieval
+
+logging:
+  level:
+    com.finsight: DEBUG
+    dev.langchain4j: INFO
